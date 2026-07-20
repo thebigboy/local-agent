@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Local Agent interactive chat">
+    <title>Local Agent</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="rail" aria-label="会话信息">
+        <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div>
+                <strong>LOCAL</strong>
+                <span>AGENT / 01</span>
+            </div>
+        </div>
+
+        <div class="rail-status">
+            <span class="eyebrow">SESSION</span>
+            <div class="status-line"><i></i><span id="sessionStatus">就绪</span></div>
+        </div>
+
+        <div class="rail-meta">
+            <div>
+                <span>MODEL</span>
+                <strong>deepseek-chat</strong>
+            </div>
+            <div>
+                <span>MESSAGES</span>
+                <strong id="messageCount">00</strong>
+            </div>
+        </div>
+
+        <button class="icon-button rail-clear" id="clearButton" type="button" title="清空会话" aria-label="清空会话">
+            ↺
+        </button>
+    </aside>
+
+    <main class="workspace">
+        <header class="topbar">
+            <div class="mobile-brand">LOCAL / AGENT</div>
+            <div class="workspace-label">CONVERSATION / LIVE</div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-label="对话内容">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-index">01</div>
+                <h1>有什么想了解的？</h1>
+                <p>LOCAL AGENT</p>
+            </div>
+            <div class="message-list" id="messageList" aria-live="polite"></div>
+        </section>
+
+        <footer class="composer-band">
+            <form class="composer" id="chatForm">
+                <label class="network-control" for="webSearchToggle">
+                    <span class="network-label">
+                        <i id="networkDot"></i>
+                        <span id="networkText">联网搜索</span>
+                    </span>
+                    <input id="webSearchToggle" type="checkbox" checked>
+                    <span class="toggle-track" aria-hidden="true"><span></span></span>
+                </label>
+                <textarea id="promptInput"
+                          rows="1"
+                          maxlength="12000"
+                          placeholder="输入问题..."
+                          aria-label="问题内容"
+                          required></textarea>
+                <button class="send-button" id="sendButton" type="submit" title="发送" aria-label="发送">
+                    <span id="sendIcon">↑</span>
+                </button>
+            </form>
+            <div class="composer-meta">
+                <span id="modeLabel">WEB ON</span>
+                <span><b id="characterCount">0</b> / 12000</span>
+            </div>
+        </footer>
+    </main>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>
